@@ -2,7 +2,9 @@
 
 A question whose answers are a fixed list goes to the owner as a picker, not as text: the peer
 in `brainstorm` and `exec-plan`, the menu of `make-plan`, the last question of `brainstorm`. An
-open question, a fork of a design and the go of `exec-plan` stay text.
+open question, a fork of a design and the go of `exec-plan` stay text. An output style or a
+user rule that sends questions as text does not cover a closed question, in agterm or outside
+it.
 
 ## In agterm
 
@@ -23,8 +25,7 @@ python3 <plugin root>/scripts/ask.py '<question>' --default <id> --other '<place
 
 ## Outside agterm
 
-Ask through the AskUserQuestion tool straight away. A closed question goes there also when an
-output style or a user rule sends questions as text.
+Ask through the AskUserQuestion tool straight away.
 
 ## The items
 
@@ -43,15 +44,15 @@ output style or a user rule sends questions as text.
 `brainstorm` and `exec-plan` may run with a peer, a second agent in the split pane, and ask
 about it the same way. It is the first question, asked before anything else and alone. It is
 not asked when the request already answers it, or when the session is not in agterm, where no
-peer can run. It is a closed question, asked as this file says, no peer first. Three answers,
-each with what it costs:
+peer can run. So it is always asked in agterm: it opens the dialog through `ask.py` as "In
+agterm" says, with the items `none`, `claude` and `codex` in this order and `--default none`,
+and it is never written as text in the reply. Three answers, each with what it costs:
 
-- no peer: the session or the run as the skill's own file describes it. A bare «ок» means
-  this;
-- Claude Code: a second session of the same account in the split pane, doing the work the
-  skill gives its peer. Its turns are paid like this session's;
-- Codex: the same work by another model, which catches what two Claudes agree on by habit. The
-  Claude Code hooks and skills of the project do not bind it.
+- `none`, no peer: the session or the run as the skill's own file describes it;
+- `claude`, Claude Code: a second session of the same account in the split pane, doing the
+  work the skill gives its peer. Its turns are paid like this session's;
+- `codex`, Codex: the same work by another model, which catches what two Claudes agree on by
+  habit. The Claude Code hooks and skills of the project do not bind it.
 
 The free line takes the owner's own words, a model for the Claude peer among them. The skill
 says what its peer does and any cost of its own.

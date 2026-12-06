@@ -278,9 +278,10 @@ peer question. It says what Step 1, Step 3 and Step 5 do on a continuation, a li
 included, and the rest of this file holds. A first run does not read it.
 
 **The peer.** The peer question is the first question of a new run. It is not asked when the
-request already answers it or outside agterm, where no peer can run. Read "The peer question"
-in [`../../references/questions.md`](../../references/questions.md) with the Read tool before
-you ask it: it holds the three answers, their costs and the form of the question.
+request already answers it or outside agterm, where no peer can run. Before you ask it, read
+the whole of [`../../references/questions.md`](../../references/questions.md) with the Read
+tool, not one section of it: "The peer question" holds the three answers and their costs, and
+"In agterm" the dialog that asks it.
 Here a Claude Code peer reads the plan and every wave, and the status page does not count the
 tokens of a Codex peer.
 

@@ -38,9 +38,9 @@ finds the lead's transcript by it.
 ## The run
 
 0. **The peer.** Not asked when the request already answers it or outside agterm, where no
-   peer can run. Otherwise read "The peer question" in
-   [`../../references/questions.md`](../../references/questions.md) with the Read tool and ask
-   it as that section says; here the Claude Code
+   peer can run. Otherwise read the whole of
+   [`../../references/questions.md`](../../references/questions.md) with the Read tool, not one
+   section of it, and ask it as "The peer question" and "In agterm" say; here the Claude Code
    peer builds its own version of every fork. It is a question about the session and not
    about the design, so it does not wait for the facts.
 1. **Frame.** What the owner wants to have at the end: a mechanism, a contract, a boundary, a

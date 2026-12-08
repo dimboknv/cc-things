@@ -147,10 +147,10 @@ states an object passes. A fork with no shape gets cards with text and no pictur
 - **One picture answers the question of the fork**, and the question picks its kind: who asks
   whom is a flow between roles; where data lives is stores with their owners; what happens to
   an object is its states; what the user sees is a sketch of the screen.
-- **The kind picks who draws it.** A flow between roles is drawn by the page. Everything else
-  goes to diagram-design first, which picks the type. A shape it has no type for, the user's
-  screen above all, the lead draws by hand. Read
-  [references/diagrams.md](../../references/diagrams.md) before the first picture: it says how
+- **diagram-design draws the picture**, a flow between roles included, and picks the type. A
+  shape it has no type for, the user's screen above all, the lead draws by hand. The page's
+  own flow is only for a session where diagram-design does not load. Read
+  [references/diagrams.md](../../references/diagrams.md) before the first fragment: it says how
   to load diagram-design, how to answer its pauses and what to ask of it.
 - **Today is drawn once, and every option is the same picture.** The same roles stand in the
   same places, and colour marks only what the option adds and what it removes. A picture of an

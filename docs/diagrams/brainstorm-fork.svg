@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 1120 872" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="brainstorm-fork-title brainstorm-fork-desc" id="brainstorm-fork-root">
         <title id="brainstorm-fork-title">One brainstorm fork, draft to answer</title>
-        <desc id="brainstorm-fork-desc">One fork of a brainstorm is drafted in two stages, shown as a page in the agterm overlay with a picture from the page, diagram-design or the lead, or as a chat message outside agterm, and the owner's answer either settles it or sends it back to be asked again.</desc>
+        <desc id="brainstorm-fork-desc">One fork of a brainstorm is drafted in two stages, shown as a page in the agterm overlay with a picture from diagram-design, from the lead by hand, or from the page when diagram-design is missing, or as a chat message outside agterm, and the owner's answer either settles it or sends it back to be asked again.</desc>
         <defs>
       <style>#brainstorm-fork-root { --color-paper:   #f5f5f5;
       --color-ink:     #2d3142;
@@ -93,12 +93,12 @@
 
         <!-- Drawers -->
         <rect x="728" y="320" width="296" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <text x="876" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif, sans-serif" text-anchor="middle">Who asks whom</text>
-        <text x="876" y="360" fill="#4f5d75" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace, monospace" text-anchor="middle">data-flow JSON · the page draws it</text>
+        <text x="876" y="342" fill="#2d3142" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif, sans-serif" text-anchor="middle">Flows, stores, states, order</text>
+        <text x="876" y="360" fill="#4f5d75" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace, monospace" text-anchor="middle">diagram-design picks the type</text>
 
         <rect x="728" y="388" width="296" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <text x="876" y="410" fill="#2d3142" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif, sans-serif" text-anchor="middle">Stores, states, order</text>
-        <text x="876" y="428" fill="#4f5d75" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace, monospace" text-anchor="middle">diagram-design picks the type</text>
+        <text x="876" y="410" fill="#2d3142" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif, sans-serif" text-anchor="middle">diagram-design missing</text>
+        <text x="876" y="428" fill="#4f5d75" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace, monospace" text-anchor="middle">a flow: data-flow JSON · the page draws it</text>
 
         <rect x="728" y="456" width="296" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
         <text x="876" y="478" fill="#2d3142" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif, sans-serif" text-anchor="middle">The user's screen</text>

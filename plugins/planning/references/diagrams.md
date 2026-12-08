@@ -6,17 +6,18 @@ page says how a picture lands on it.
 
 ## Who draws which picture
 
-- **A flow, who asks whom between roles**, is drawn by the page from its own markup. The page
-  keeps every role in one place across today and the options, and that is what the flow needs.
-- **Everything else**, where data lives, which states an object passes, what follows what, goes
-  to diagram-design first. The lead hands over the content: the roles, what changes between
-  today and the option, and the question the fork asks. diagram-design picks the type by its own
-  selection rules. The lead does not pick the type for it.
+- **diagram-design draws every picture it has a type for**, a flow between roles included. The
+  lead hands over the content: the roles, the scenario's steps with their numbers, what changes
+  between today and the option, and the question the fork asks. diagram-design picks the type by
+  its own selection rules. The lead does not pick the type for it, and does not keep a picture
+  for itself because it looks like a simple flow.
 - **A shape diagram-design has no type for** is drawn by the lead by hand, as an inline `<svg>`
   in the page's markup. A sketch of the user's screen is the known case. The nearest type is
   not taken instead: for a screen it gives a chart of nested boxes, not a screen.
-- **Neither name of the skill loads**: the lead draws by hand as well, and says once in the chat
-  that diagram-design is missing.
+- **Neither name of the skill loads**: a flow between roles is drawn by the page from its own
+  `data-flow` markup, which keeps every role in one place across today and the options; any
+  other shape the lead draws by hand. The lead says once in the chat that diagram-design is
+  missing.
 
 All the pictures of one fork come from one drawer, so today and every option read as the same
 picture.

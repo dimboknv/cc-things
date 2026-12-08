@@ -12,25 +12,15 @@ fragment that links a diagram-design drawing is shown with
 ## The fragment
 
 ```html
-<main data-place="2 из 5" data-title="The fork as a question, in the owner's words" data-layout="columns">
-
-<script type="application/json" data-roles>
-{"op":  {"x": 4,   "y": 92, "label": "Оператор"},
- "gw":  {"x": 128, "y": 92, "label": "Гейтвей"},
- "reg": {"x": 128, "y": 8,  "label": "Реестр камер"}}
-</script>
+<main data-place="2 из 5" data-title="The fork as a question, in the owner's words" data-layout="rows">
 
 <section data-today>
-  <script type="application/json" data-flow>
-  {"nodes": {"op": "", "gw": "", "reg": "off"}, "edges": [["op", "gw", "", 1]]}
-  </script>
+  <figure data-diagram="fork-2-today.html"></figure>
   <p>What happens today, in plain words.</p>
 </section>
 
 <article data-option="ask" data-title="The option as what happens at run time" data-recommended>
-  <script type="application/json" data-flow>
-  {"nodes": {"op": "", "gw": "", "reg": ""}, "edges": [["op", "gw", "", 1], ["gw", "reg", "new", 2]]}
-  </script>
+  <figure data-diagram="fork-2-ask.html"></figure>
   <p>The option in one or two sentences.</p>
   <ol class="steps">
     <li>Оператор открыл архив Park-Camera-02</li>
@@ -52,8 +42,9 @@ fragment that links a diagram-design drawing is shown with
 - An option's `data-option` is a short id in Latin letters. It comes back in the answer and
   never reaches the owner's eyes; `data-title` does. `own`, `explain`, `today` and `general`
   are the page's own keys, and `show` refuses an option that takes one.
-- The picture of the today block and of an option is its first element: a `data-flow` script,
-  a `<figure>`, an `<svg>` or a `<figure data-diagram>`. A block without one is text only.
+- The picture of the today block and of an option is its first element: a
+  `<figure data-diagram>`, an `<svg>`, a `<figure>` or a `data-flow` script. A block without
+  one is text only.
 - `data-rejected` blocks are optional and land in a folded list with a "bring it back" mark.
 - Text from outside the session, a log line or an issue body, is HTML-escaped: the page can run
   agterm commands.
@@ -61,26 +52,9 @@ fragment that links a diagram-design drawing is shown with
 ## Pictures
 
 Who draws which kind is in [`../../references/diagrams.md`](../../references/diagrams.md).
-Below is the markup of each: a flow is the page's own `data-flow`, a hand-drawn picture an
-`<svg>`, a diagram-design drawing a linked `<figure>`.
-
-**A flow, who asks whom.** `data-roles` places every role once, by `x` and `y` of its top
-left corner; the width follows the label unless `w` is given. Every `data-flow` draws from
-those roles, so a role stands in the same place in the today block and in every option.
-`nodes` lists the roles this picture shows, each `""`, `"new"` or `"off"` (present today, not
-part of this option). An edge is `[from, to, kind, step]`: `kind` is `""`, `"new"` or
-`"gone"`, and `step` is the number of the scenario step the arrow carries, left out for an
-arrow outside the scenario. A pair of roles carries one arrow: a second edge between the same
-two roles, in either direction, is drawn over the first. Roles or a flow that is not JSON
-(`NaN` and `Infinity` are not), a role that `nodes` or an edge names and `data-roles` does not
-place, an edge from a role to itself, and a `data-roles` script that is not the one inside the
-`data-place` root end `show` with exit 1.
-
-**A hand-drawn picture**, a shape diagram-design has no type for, is an inline `<svg>` with a
-`viewBox`. The shell's classes keep it in the theme:
-`node`, `node new`, `node off` on a `<g>` holding a `<rect>` and a `<text>`; `edge`,
-`edge new`, `edge gone` on a `<line>` or a `<path>`, which also draws the arrowhead. Colours
-come from `var(--new)`, `var(--gone)`, `var(--dim)`, `var(--accent)`, never from a literal.
+Below is the markup of each: a diagram-design drawing is a linked `<figure>`, a hand-drawn
+picture an `<svg>`, and a flow drawn when diagram-design does not load is the page's own
+`data-flow`.
 
 **A diagram-design drawing** is an empty `<figure data-diagram="fork-2-today.html"></figure>`
 as the block's first element. The value is the HTML file diagram-design wrote, a path relative
@@ -105,6 +79,49 @@ legend of the marks, since the drawing carries one, and the whole fork in `rows`
 drawing's labels shrink below reading size. A linked figure without `--diagram-design`, a
 folder without `scripts/export_svg.py`, a missing file, a failed export, and a figure that is
 not empty or whose value is not quoted end `show` with exit 1 and the reason on stderr.
+
+**A hand-drawn picture**, a shape diagram-design has no type for, is an inline `<svg>` with a
+`viewBox`. The shell's classes keep it in the theme:
+`node`, `node new`, `node off` on a `<g>` holding a `<rect>` and a `<text>`; `edge`,
+`edge new`, `edge gone` on a `<line>` or a `<path>`, which also draws the arrowhead. Colours
+come from `var(--new)`, `var(--gone)`, `var(--dim)`, `var(--accent)`, never from a literal.
+
+**A flow, when diagram-design does not load.** The fork's root holds one `data-roles` script,
+and each block's picture is a `data-flow` script:
+
+```html
+<script type="application/json" data-roles>
+{"op":  {"x": 4,   "y": 92, "label": "Оператор"},
+ "gw":  {"x": 128, "y": 92, "label": "Гейтвей"},
+ "reg": {"x": 128, "y": 8,  "label": "Реестр камер"}}
+</script>
+
+<section data-today>
+  <script type="application/json" data-flow>
+  {"nodes": {"op": "", "gw": "", "reg": "off"}, "edges": [["op", "gw", "", 1]]}
+  </script>
+  …
+</section>
+
+<article data-option="ask" …>
+  <script type="application/json" data-flow>
+  {"nodes": {"op": "", "gw": "", "reg": ""}, "edges": [["op", "gw", "", 1], ["gw", "reg", "new", 2]]}
+  </script>
+  …
+</article>
+```
+
+`data-roles` places every role once, by `x` and `y` of its top left corner; the width follows
+the label unless `w` is given. Every `data-flow` draws from
+those roles, so a role stands in the same place in the today block and in every option.
+`nodes` lists the roles this picture shows, each `""`, `"new"` or `"off"` (present today, not
+part of this option). An edge is `[from, to, kind, step]`: `kind` is `""`, `"new"` or
+`"gone"`, and `step` is the number of the scenario step the arrow carries, left out for an
+arrow outside the scenario. A pair of roles carries one arrow: a second edge between the same
+two roles, in either direction, is drawn over the first. Roles or a flow that is not JSON
+(`NaN` and `Infinity` are not), a role that `nodes` or an edge names and `data-roles` does not
+place, an edge from a role to itself, and a `data-roles` script that is not the one inside the
+`data-place` root end `show` with exit 1.
 
 ## The answer
 

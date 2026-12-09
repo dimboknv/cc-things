@@ -71,6 +71,7 @@ ol.steps li.new::before { border-color: var(--new); color: var(--new); }
 .chip.gone { border-color: var(--gone); color: var(--gone); }
 .why { background: color-mix(in srgb, var(--new) 10%, transparent); border-left: 3px solid var(--new); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 14px; }
 .act { margin-top: auto; display: grid; gap: 8px; }
+button.aside { justify-self: start; font-size: 13px; color: var(--dim); }
 
 button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 7px 14px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
@@ -250,7 +251,11 @@ try {
     head.append(el('span', 'key', key), el('h3', '', src.dataset.title));
     if (src.hasAttribute('data-recommended')) head.append(el('span', 'badge', 'рекомендую'));
     const {pic, body, wide} = split(src), act = el('div', 'act');
+    const aside = el('button', 'aside', 'Обсудить отдельно');
+    aside.type = 'button'; aside.dataset.discuss = id;
+    aside.title = 'Отдельный брейншторм этого варианта в компаньоне этой сессии; его итог вернётся сюда';
     act.append(comment(id, 'Комментарий к этому варианту'));
+    if (!document.querySelector('#src [data-no-companion]')) act.append(aside);
     body.append(act);
     const inner = el('div', 'split');
     if (pic) inner.append(pic);
@@ -320,6 +325,13 @@ try {
     const reopen = [...document.querySelectorAll('input[data-reopen]:checked')].map(c => c.dataset.reopen);
     return {place: root.dataset.place, choice, comments, general: document.getElementById('general').value.trim(), reopen};
   }
+  let submitted = false;
+  const submit = value => {
+    if (!window.agterm) return fail('вне agterm, ответ был бы таким:\n' + value);
+    if (submitted) return;
+    submitted = true;
+    agterm.request('session.overlay.submit', {args: {value}}).then(forget).catch(e => { submitted = false; fail(e); });
+  };
 
   function save() {
     const draft = {choice, text: {}, reopen: answer().reopen};
@@ -335,13 +347,12 @@ try {
     select(names[draft.choice] ? draft.choice : null, true);
   }
 
-  function send() {
-    const value = JSON.stringify(answer());
-    if (!window.agterm) return fail('вне agterm, ответ был бы таким:\n' + value);
-    agterm.request('session.overlay.submit', {args: {value}}).then(forget).catch(fail);
-  }
+  const send = () => submit(JSON.stringify(answer()));
+  const discuss = id => submit(JSON.stringify({...answer(), choice: null, discuss: id}));
   // a click that ends a text selection or lands in a comment field is not a pick
   document.addEventListener('click', e => {
+    const aside = e.target.closest('button[data-discuss]');
+    if (aside) return discuss(aside.dataset.discuss);
     const c = e.target.closest('.opt');
     if (!c || e.target.closest('textarea, input, a') || String(getSelection())) return;
     select(c.dataset.id);

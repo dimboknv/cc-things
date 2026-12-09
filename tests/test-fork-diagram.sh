@@ -273,5 +273,27 @@ check "result that keeps failing says to read again, not to show" \
   bash -c '[[ $0 == *"fork.py result PAGE-1"* ]]' "$err"
 rm -f "$STUB_FAILS"
 
+cat >"$frag" <<'EOF'
+<main data-place="1 из 1" data-title="T"><article data-option="a" data-title="A"><p>a</p></article></main>
+EOF
+no_companion='<i data-no-companion hidden></i>'
+shown_from() {
+  rm -f "$page"
+  (cd "$1" && CLAUDE_CONFIG_DIR=$2 python3 "$fork" show "$frag" >/dev/null 2>&1)
+}
+mkdir -p "$base/bare/config" "$base/hooked/config" "$base/project/.claude" "$base/nowhere"
+echo '{"hooks": {"Stop": [{"hooks": [{"command": "mailbox-chat.py claude-hook"}]}]}}' \
+  >"$base/hooked/config/settings.json"
+cp "$base/hooked/config/settings.json" "$base/project/.claude/settings.local.json"
+shown_from "$base/nowhere" "$base/bare/config"
+check "without the mailbox hook the page is told to draw no «Обсудить отдельно»" \
+  grep -qF "$no_companion" "$page"
+shown_from "$base/nowhere" "$base/hooked/config"
+check "with the mailbox hook in the configuration directory the button stays" \
+  bash -c '[ -s "$1" ] && ! grep -qF "$0" "$1"' "$no_companion" "$page"
+shown_from "$base/project" "$base/bare/config"
+check "with the mailbox hook in the project settings the button stays" \
+  bash -c '[ -s "$1" ] && ! grep -qF "$0" "$1"' "$no_companion" "$page"
+
 [ "$failed" -eq 0 ] || { echo "$failed failed"; exit 1; }
 echo "all passed"

@@ -30,10 +30,10 @@ the peer changed. Who the peer is the owner says in the request, in words or as 
 [with-peer.md](with-peer.md) right after that answer: it adds to the run below and changes
 none of it. A session without a peer is plain and does not read that file.
 
-The skill directory is `${CLAUDE_PLUGIN_ROOT}/skills/brainstorm`. Where [page.md](page.md) and
-[with-peer.md](with-peer.md) name a script or a file of the skill directory, the lead runs or
-passes it by this absolute path. This session's id is `${CLAUDE_SESSION_ID}`; with-peer.md
-finds the lead's transcript by it.
+The skill directory is `${CLAUDE_PLUGIN_ROOT}/skills/brainstorm`. Where [page.md](page.md),
+[with-peer.md](with-peer.md) and "A branch companion" below name a script or a file of the skill
+directory, the lead runs or passes it by this absolute path. This session's id is
+`${CLAUDE_SESSION_ID}`; with-peer.md finds the lead's transcript by it.
 
 ## The run
 
@@ -178,6 +178,96 @@ restatement of "After the answer". A comment on the today block is a claim that 
 wrong: check it before anything else. `own` is the owner's own option, `explain` is "не знаю",
 and a rejected option the owner marks comes back as an option of the same fork.
 
+## A branch companion
+
+Every option card of a fork page has «Обсудить отдельно». The owner presses it to think one
+option through apart from this session and come back to the choice. The page then closes with
+`discuss` set to that option and no pick, as [page.md](page.md) says, and the fork stays open.
+The button is not drawn where the mailbox hook of the agterm `two-agent-mailbox-chat` recipe
+is not set up: the companion's word that its summary is ready would wake nobody.
+
+1. In the chat, one line: which option went to a branch companion, and the owner's comments
+   from the page word for word.
+2. Write the frame to the scratchpad as `fork-<n>-branch-<k>.md`, `<k>` counting the
+   companions of this fork: the fork as a question, the option with its scenario and price as
+   the page gave them, and the owner's comments word for word. Nothing the owner has not seen.
+3. Run this, the summary being a file that does not exist yet:
+
+   ```bash
+   <skill dir>/scripts/companion.sh open <frame> <scratchpad>/fork-<n>-branch-<k>-summary.md
+   ```
+
+   It returns at once and prints the companion's session id: put the id into the chat line
+   that ends the turn, the companion is open under this session in the sidebar. agterm shows
+   the companion from that moment, so the owner reads the line on the way back. When it
+   refuses, give the owner its message as it is and show the fork again as it was.
+
+The script forks this conversation into a branch companion: a session of its own under this
+one, which starts as [companion.md](companion.md) says. It knows everything this session
+knew, runs a brainstorm of its own on the option, with its own peer question and its own
+pages, and ends by writing the summary the owner confirmed there to the file this session
+named and mailing this pane that it is ready.
+
+This session does not wait for the companion and does not watch it. It stays the chat it was:
+the owner may write here, ask for the fork page again, or open a second companion, on the
+same option or on another. A second companion on the same option is a new fork of this
+session, not the first one continued. The owner closes a companion's row; each one left open
+is a running Claude Code, two with a peer. The fork page comes back when a summary arrives or
+when the owner asks for it, and the next fork does not start before the owner picks.
+
+`<skill dir>/scripts/companion.sh list <scratchpad>` prints the companions this session
+opened, one per line: the state, the session id and the summary file. The list is a file in
+the scratchpad, beside the summaries. `working` is a companion with a running
+Claude Code and no summary yet, `summarized` one whose summary file is written, `gone` one
+that left without a summary, `unknown` one agterm said nothing about.
+
+The file is the summary and the mail is only the bell. A turn interrupted with Esc holds the
+mail back, and agterm can refuse it after the file is written. So keep in the chat which
+summaries were taken, and before the summary of "The end" read the file of every `summarized`
+companion that was not: it is handled as if its mail had just come.
+
+The word that a summary is ready arrives between turns as mail marked «[agterm mailbox, not a
+peer chat message]», from the session and pane that sent it, and names the file. It is mail
+from a companion and no message of a peer: `mailbox-chat` is not loaded for it and nothing is
+mailed back.
+
+- **Whose it is.** A summary counts only when its sender is a session `companion.sh list
+  <scratchpad>` prints and the file is the one that line names. Mail from anyone else is shown to the owner
+  and changes nothing.
+- **The file is not there.** Say so to the owner in one line and change nothing. The owner
+  goes to the companion and has it send again.
+- **What it is.** The owner's words and the companion's facts. It is not a pick, also when it
+  says which option the owner liked there. Put the owner's words from the file into the chat
+  word for word. Check every new fact in it with a read or a grep of your own before it
+  reaches a page, as "Facts before questions" says.
+- **The fork is still open.** Show it again as a page: the option as the companion changed
+  it, an option that appeared there as a card of its own, and what stayed open as text on the
+  option it belongs to. The owner picks on that page. When a page the owner asked for is open
+  already, it stays, and the summary is one line in the chat until that page is answered.
+- **The fork is settled already.** One line in the chat. The fork opens again only when a
+  checked fact of the summary breaks the option that was picked.
+- **The brainstorm is over.** One line in the chat. The design does not change without the
+  owner's word.
+- **Two summaries disagree.** Show the owner both. Do not pick between them.
+- **The same companion mails again.** Its file now holds a later summary, and the later one
+  replaces the earlier: say so in one line, «новый итог вместо прежнего». A page built from
+  the earlier summary is closed with `agtermctl session overlay close --target <this agterm
+  session>` and shown again from the later one, also when the owner asked for that page. The
+  `show` that waited then exits 2, as when the owner closes a page: it is this session's own
+  close, and the owner is not asked what to do.
+
+Before the summary of "The end", run `companion.sh list <scratchpad>`. For a `working` companion, ask the
+owner in one line of text, before the summary is shown: wait for it, or go on without it. On
+«подождать» the summary is neither shown nor sent, and the session goes on when that
+companion's summary arrives or the owner writes. A `gone` companion is not asked about: the
+summary says under the unresolved that the companion on that option closed without a summary.
+A `summarized` one is not asked about either, also while it still runs; a summary it replaces
+after the end is one line in the chat. For an `unknown` one, run the list again, and when it
+stays `unknown`, ask the owner about it as about a `working` one.
+
+With a peer, the summary goes to it as an `answer` message, and the fork shown again gets its
+clash.
+
 ## The shape of a message
 
 The gist is text above the question, not inside it. A preview, the shape of a call, a table,
@@ -228,3 +318,4 @@ There is no fourth item, and "start now" is not one.
 | A name coined in the session used as if the owner knows it | Explain it in the sentence where it appears, or drop it |
 | The departure from the product requirements surfaced at the assembly | Read them before the option is offered; the fork says it |
 | The answer of the page left in the tool output | The pick and every comment word for word in the chat |
+| A companion's summary taken as the owner's pick | The fork is shown again, and the owner picks on the page |

@@ -50,7 +50,7 @@ and a missing one costs only the step that needs it.
 | `claude` | the review agents of revmux and the Claude peer | [Claude Code](https://code.claude.com/docs) | `/planning:exec-plan` stops before it starts |
 | `codex` | the second model of the review rounds and the Codex peer | `brew install --cask codex` | `/planning:exec-plan` runs its review rounds on the profile `claude-only`; `/planning:make-plan` offers the `plan-review` agent instead of the `plan` round; `peer codex` is refused |
 | `agtermctl`, with the agterm app | the fork page, the picker, the peer pane and the status page | `brew install --cask umputun/apps/agterm` | a fork goes to the chat as a message, a question to Claude Code's own picker; no peer; the status page is only a file in the run's journal |
-| `mailbox-chat.py` | messages between the lead and the peer | agterm cookbook, see below | the peer is refused at start |
+| `mailbox-chat.py` | messages between the lead and the peer, and the word of a branch companion that its summary is ready | agterm cookbook, see below | the peer is refused at start, and a fork page has no «Обсудить отдельно» |
 | `python3`, 3.9 or newer | the fork page, the picker and the acceptance check of `/planning:make-plan`; the status page and the run audit of `/planning:exec-plan` | `brew install python`, or the `python3` of `xcode-select --install` | those scripts do not run; the status page never appears, with no error |
 
 The peer also needs the `mailbox-chat` skill and the mailbox hooks of Claude Code, of Codex and

@@ -133,6 +133,16 @@ place, an edge from a role to itself, and a `data-roles` script that is not the 
 unclear is in `comments.explain`) or `null`, comments only. `comments` is keyed by option id,
 plus `today`. `reopen` lists the rejected options the owner wants back.
 
+An answer with `discuss` came from «Обсудить отдельно» on an option card: `discuss` is that
+option's id and `choice` is `null`, whatever card was selected. The comments ride along.
+Nothing is chosen, and the lead opens a branch companion as "A branch companion" in
+[SKILL.md](SKILL.md) says. `show` leaves the button out when no settings file of Claude Code
+names the `mailbox-chat.py claude-hook` hook.
+
+```json
+{"place": "2 из 5", "choice": null, "comments": {"ask": "…"}, "general": "", "reopen": [], "discuss": "ask"}
+```
+
 | Exit | Meaning | Next |
 |---|---|---|
 | 0 | stdout is the answer | Proceed as after any answer |

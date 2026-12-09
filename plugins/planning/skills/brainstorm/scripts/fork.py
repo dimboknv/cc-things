@@ -25,6 +25,8 @@ import time
 from pathlib import Path
 
 MARKER = "<!--FORK-->"
+MAILBOX_HOOK = "mailbox-chat.py claude-hook"
+NO_COMPANION = "<i data-no-companion hidden></i>"
 POLL_SECONDS = 1.0
 # agtermctl can fail for a moment while the page stays open; only this many failed reads in a row
 # end the wait
@@ -231,6 +233,19 @@ def embed_diagrams(body: str, fragment: Path, skill_dir: Path | None) -> str:
     return "".join(parts) + body[pos:]
 
 
+def companion_summary_wakes_this_session() -> bool:
+    config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    settings = [
+        config / "settings.json",
+        Path(".claude/settings.json"),
+        Path(".claude/settings.local.json"),
+    ]
+    return any(
+        f.is_file() and MAILBOX_HOOK in f.read_text(encoding="utf-8", errors="replace")
+        for f in settings
+    )
+
+
 def agtermctl(*args: str) -> subprocess.CompletedProcess[str]:
     cmd = [os.environ.get("AGTERMCTL") or "agtermctl", *args]
     # agtermctl never reads AGTERM_SOCKET, so a session on a custom socket is passed one
@@ -316,6 +331,8 @@ def show(fragment: Path, skill_dir: Path | None) -> int:
     shell = (Path(__file__).resolve().parent.parent / "assets" / "fork.html").read_text(
         encoding="utf-8"
     )
+    if not companion_summary_wakes_this_session():
+        body = NO_COMPANION + body
     page = fragment.with_suffix(".page.html")
     page.write_text(shell.replace(MARKER, body), encoding="utf-8")
 

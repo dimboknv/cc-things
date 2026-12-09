@@ -9,9 +9,10 @@ open  forks this session's conversation into a branch companion, a session of it
       this one in the sidebar, tells the fork to read companion.md and brainstorm the frame,
       and returns at once; stdout is the companion's session id
 send  writes the summary on stdin to the file its recipient named, mails the recipient's pane
-      that it is ready and selects its session, in whichever open window holds it; when no
-      claude runs in that pane it writes nothing, mails nothing and exits 1 with the reason
-      on stderr; a second send replaces the file
+      that it is ready and selects its session, in whichever open window holds it; it does
+      not ask what runs in that pane: the mail waits in the pane's mailbox until a claude
+      there takes it, and agterm refuses only a pane that does not exist; a second send
+      replaces the file
 list  the companions whose summaries go to this folder, one per line: state, session id,
       summary file
         working     claude runs in it and it has sent no summary
@@ -165,16 +166,13 @@ open_companion() {
 
 send_summary() {
   [ $# -eq 2 ] || refuse "$usage"
-  local to="$1" file="$2" summary sent window found=0
+  local to="$1" file="$2" summary sent window
   [[ "$to" == ?*:?* ]] || refuse "the recipient is SESSION:PANE, as the first message named it after 'Return to': '$to'"
   command -v agtermctl >/dev/null || refuse "agtermctl is not on PATH"
   [ -d "$(dirname "$file")" ] || refuse "no folder for the summary $file"
   summary="$(cat)"
   [ -n "${summary//[[:space:]]/}" ] || refuse "no summary on stdin"
-  window="$(pane_report "${to%%:*}" "${to#*:}")" || found=$?
-  [ "$found" -ne 2 ] || refuse "agterm did not say what runs in the pane $to, so the summary is neither written nor mailed: send again"
-  [ "$found" -eq 0 ] \
-    || refuse "no claude runs in the pane $to, so the summary is neither written nor mailed: continue that conversation in its pane, then send again"
+  window="$(pane_report "${to%%:*}" "${to#*:}")" || true
   printf '%s\n' "$summary" >"$file"
   sent="$(ctl msg send "The summary of the branch companion ${AGTERM_SESSION_ID:-} is ready: $file" --to "$to" 2>&1)" \
     || refuse "the summary is written to $file, and the mail that says so was not delivered to $to: $sent"

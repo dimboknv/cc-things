@@ -74,11 +74,10 @@ The script writes the summary to that file, mails the lead's pane that it is rea
 selects the lead's session. End on one line: the summary went to the main session, and this
 session may be closed. The owner closes it; you do not.
 
-The script refuses when no Claude Code runs in the lead's pane, and then it writes no file
-and mails nothing: the summary stays here in the chat. Give the owner its message as it is.
-After the owner has continued the lead's conversation in that pane, send again. A refusal
-that says the summary is written and its mail was not delivered leaves the file in place:
-give the owner the reason, and send again when the owner says so. Any other refusal goes to
+The script does not ask what runs in the lead's pane. The mail waits in that pane's mailbox
+until a Claude Code there takes it, also one the owner starts there later. A refusal that
+says the summary is written and its mail was not delivered leaves the file in place: give
+the owner the reason, and send again when the owner says so. Any other refusal goes to
 the owner as it is too, and you write no file by hand in the summary's place.
 
 A summary the owner changes after it was sent is sent again the same way: it replaces the

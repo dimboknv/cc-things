@@ -67,6 +67,8 @@ cat >"$STUB_TREE" <<EOF
   {"id": "SESSION-1", "foreground": ["/opt/bin/claude", "--session-id", "x"], "splitForeground": ["codex"],
    "surfaces": [{"kind": "left", "paneID": "PANE-1"}, {"kind": "right", "paneID": "PANE-2"}]},
   {"id": "SHELL-1", "surfaces": [{"kind": "left", "paneID": "PANE-9"}]},
+  {"id": "WRAPPED-1", "foreground": ["/opt/homebrew/bin/fish", "-l", "-i", "-C", "cc"],
+   "surfaces": [{"kind": "left", "paneID": "PANE-5"}]},
   {"id": "$STUB_COMPANION", "foreground": ["claude"], "surfaces": [{"kind": "left", "paneID": "PANE-3"}]},
   {"id": "$gone_companion", "surfaces": [{"kind": "left", "paneID": "PANE-4"}]}
 ]}]}
@@ -227,18 +229,19 @@ check "send: the mail only says the summary is ready and names the file" \
 check "send: then the recipient's session is selected" logged "session select --target SESSION-1"
 
 fresh
-check "send: with no claude in the recipient's pane it is refused" \
-  refuses "no claude runs in the pane SHELL-1:PANE-9" sends_to SHELL-1:PANE-9
-check "send: then no summary file is written" test ! -e "$summary"
-check "send: then nothing is mailed" not_logged "msg send"
-check "send: then the recipient's session is not selected" not_logged "session select"
-check "send: another program in the recipient's pane is refused too" \
-  refuses "no claude runs in the pane SESSION-1:PANE-2" sends_to SESSION-1:PANE-2
-check "send: a pane agterm does not list is refused" \
-  refuses "no claude runs in the pane NONE-1:PANE-1" sends_to NONE-1:PANE-1
-check "send: when agterm does not answer, it is refused as unread, not as no claude" \
-  refuses "agterm did not say what runs in the pane SESSION-1:PANE-1" sends_to SESSION-1:PANE-1 env STUB_TREE_FAILS=1
-check "send: then no summary file is written either" test ! -e "$summary"
+check "send: a lead whose claude a shell wrapper started gets the summary, though agterm names the shell" \
+  sends_to WRAPPED-1:PANE-5
+check "send: then the mail goes to that pane" logged "--to WRAPPED-1:PANE-5"
+check "send: then that session is selected in the window that holds it" logged "session select --target WRAPPED-1 --window WINDOW-1"
+fresh
+check "send: what runs in the pane is not asked, since the mail waits in its mailbox for the next claude there" \
+  sends_to SHELL-1:PANE-9
+check "send: then the summary file is written" test -s "$summary"
+fresh
+check "send: when agterm does not say which window holds the pane, the summary is still delivered" \
+  sends_to SESSION-1:PANE-1 env STUB_TREE_FAILS=1
+check "send: then the session is selected with no window named" \
+  bash -c 'grep "^session select" "$0" | grep -qv -- --window' "$STUB_LOG"
 check "send: the recipient's pane may be named by its side" sends_to SESSION-1:left
 rm -f "$summary"
 

@@ -60,8 +60,10 @@ of agterm. The `two-agent-mailbox-chat` recipe of the
 skills with `no peer`.
 
 The menu item webrev of `/planning:make-plan`, the owner's own reading of a plan in the agterm
-overlay, needs the `webrev` skill among the user's skills. planning does not ship it; without
-it the item says so and returns to the menu.
+overlay, needs the `webrev` skill among the user's skills. planning does not ship it: the
+[`annotate-document`](https://github.com/umputun/agterm/tree/master/cookbook/annotate-document)
+recipe of the agterm cookbook installs it, follow its Setup steps. Without it the item says so
+and returns to the menu.
 
 Link the plugin's review lens and profiles into revmux's user layer once. The command runs
 under `sh`, so it works from any shell, fish included, and it finds the plugins under

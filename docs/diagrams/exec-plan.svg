@@ -160,7 +160,7 @@
           <g fill="#2d3142" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, monospace,monospace">
             <text x="432" y="466">one executor in the run worktree: no lanes, no integrator, no peer</text>
             <text x="432" y="481">check: whole-tree build + lint, tests of what the branch touched</text>
-            <text x="432" y="496">review: at most 2 rounds on the light lens set</text>
+            <text x="432" y="496">review: at most 2 rounds on the light profile</text>
           </g>
         </g>
 

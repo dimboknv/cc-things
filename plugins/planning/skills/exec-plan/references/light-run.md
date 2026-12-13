@@ -1,6 +1,6 @@
 # A light run
 
-A plan whose `## Execution` carries `- **Mode.** light — <reason>` is small enough for one
+A plan whose `## Execution` carries `- **Mode.** light — <reason>` is the work of one
 executor, by the conditions [`form.md`](../../make-plan/references/form.md) gives under Mode. The
 run skips what only parallel lanes and a large branch need. It keeps the branch, the gates
 of what the work touched, the review the `Review` section names for a light run, the regroup
@@ -20,7 +20,11 @@ file changes it.
   allow. The message that asks for the go names the mode with the plan's reason. It says what
   the run skips: the lanes and the integrator, the whole-tree tests of components the branch
   does not touch, the rounds of a full run. The message also names the review the run will make
-  instead, below. The go is the same one go; the light mode gets no go of its own.
+  instead, below, and its profile. With no `codex` on `PATH`, or with no file of that profile
+  under `.revmux/prompts/profiles/` of the main checkout or under
+  `~/.config/revmux/prompts/profiles/`, the rounds run on the fallback of Step 5. The message
+  says so and why; neither is a stop. The go is the same one go; the light mode gets no go of
+  its own.
 - **Step 2.** The same preflight, for the run worktree: what the `Environment` section asks a
   fresh checkout to install for each surface a task's `Where:` names.
 - **Step 3.** No lane worktree and no integrator. Log `light run: one executor, <the plan's
@@ -47,9 +51,11 @@ file changes it.
   `SCOPE` set to `light`. That scope covers the generators' drift check, the docs check, the
   build and the lint of the whole tree, and the tests only of the components the branch
   touched. Log `whole tree: <repo>: started, light`.
-- **Step 5.** At most two rounds, both on the light profile and lens set the `Review` section
-  names. By default these are `--profile claude-only --lenses bugs,impl,tests`, the lens set
-  replacing the profile's roster. The first is
+- **Step 5.** At most two rounds, both on the profile the `Review` section names for a light
+  run, by default `light`: one Claude agent on the lenses `bugs`, `impl` and `tests`, and a
+  Codex agent on `adversarial`. The fallback Step 1 names is
+  `--profile claude-only --lenses bugs,impl,tests,adversarial`, or the one the `Review` section
+  gives, the lens set replacing the profile's roster. The first round is
   `NN-initial`. Clean: the minor pass when it holds minors, then Step 6. Not clean: the fixer,
   then one more round, `NN-after-fix`. Its `scope.md` names the critical and major findings of
   the first round and the fix commits. That `scope.md` asks whether each fix closes its finding

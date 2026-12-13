@@ -6,7 +6,7 @@ description: >
   as a lane in its own worktree. It integrates each wave through one subagent and checks the
   whole tree of each repository once after the last wave. Then it reviews each branch, regroups
   its history and closes the plan. A plan marked light runs with one executor, a
-  narrower check and one review agent. With `peer` after the path, a second agent in the
+  narrower check and a shorter review. With `peer` after the path, a second agent in the
   split pane reads the plan before the go and every wave after it is integrated. Not for a
   mechanical edit one session makes in place.
 user-invocable: true
@@ -69,7 +69,7 @@ its own file. This skill reads:
 - `Records`: the records that bind a change and the ones that only explain it, what a lane does
   with a decision record its task goes against, and the judgements only the owner makes;
 - `Consumers`: where the light run searches for the readers and writers of a shape;
-- `Review`: the revmux profiles of the branch rounds and the lens set of a light run, and the
+- `Review`: the revmux profiles of the branch rounds and the profile of a light run, and the
   rules a review holds the branch to.
 
 A heading the schema does not list is an addition to this skill's rules too. The project's

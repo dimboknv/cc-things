@@ -48,7 +48,7 @@ and a missing one costs only the step that needs it.
 | `revmux` | review rounds of a plan and of a run | `brew install umputun/apps/revmux` | `/planning:exec-plan` stops before it starts; `/planning:make-plan` reviews the plan with the `plan-review` agent |
 | `revdiff` | the owner's review of the branch at the end of a run | `brew install umputun/apps/revdiff` | the run report is the end, the pull requests are the next step |
 | `claude` | the review agents of revmux and the Claude peer | [Claude Code](https://code.claude.com/docs) | `/planning:exec-plan` stops before it starts |
-| `codex` | the second model of the review rounds and the Codex peer | `brew install --cask codex` | `/planning:exec-plan` runs its review rounds on the profile `claude-only`; `/planning:make-plan` offers the `plan-review` agent instead of the `plan` round; `peer codex` is refused |
+| `codex` | the second model of the review rounds and the Codex peer | `brew install --cask codex` | `/planning:exec-plan` runs its review rounds on the profile `claude-only`, a light plan's too; `/planning:make-plan` offers the `plan-review` agent instead of the `plan` round; `peer codex` is refused |
 | `agtermctl`, with the agterm app | the fork page, the picker, the peer pane and the status page | `brew install --cask umputun/apps/agterm` | a fork goes to the chat as a message, a question to Claude Code's own picker; no peer; the status page is only a file in the run's journal |
 | `mailbox-chat.py` | messages between the lead and the peer, and the word of a branch companion that its summary is ready | agterm cookbook, see below | the peer is refused at start, and a fork page has no «Обсудить отдельно» |
 | `python3`, 3.9 or newer | the fork page, the picker and the acceptance check of `/planning:make-plan`; the status page and the run audit of `/planning:exec-plan` | `brew install python`, or the `python3` of `xcode-select --install` | those scripts do not run; the status page never appears, with no error |
@@ -73,7 +73,7 @@ P=${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/marketplaces/dimboknv-cc-things/pl
 R=$HOME/.config/revmux
 mkdir -p "$R/lenses" "$R/prompts/profiles"
 ln -sf "$P/lenses/plan.md" "$R/lenses/plan.md"
-ln -sf "$P/prompts/profiles/plan.md" "$P/prompts/profiles/plan-recheck.md" "$R/prompts/profiles/"
+ln -sf "$P/prompts/profiles/plan.md" "$P/prompts/profiles/plan-recheck.md" "$P/prompts/profiles/light.md" "$R/prompts/profiles/"
 '
 ```
 
@@ -93,5 +93,5 @@ from the directory that holds every repository of the plan, so all of them are i
 working directory, and keep the rules file there. The run cuts a branch of the same name in each
 repository and reviews each one in its own revmux round. A plan kept outside git, such as in that
 common directory, is never committed: the run ticks it in place and moves it to `completed/`
-beside it. A light plan has one repository. The `Environment` section of the rules says how one
+beside it. A plan across repositories always runs full, never light. The `Environment` section of the rules says how one
 repository builds against another's unpushed branch.

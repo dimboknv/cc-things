@@ -90,7 +90,7 @@ Check each of these and report where one fails:
   refutes.
 - The light mode. A plan whose Execution carries a Mode line is held to the conditions the form
   gives under Mode. For such a plan, a reader or writer of a changed shape the plan does not
-  name, an open choice, a task that needs a second executor, or tasks in more than one
+  name, an open choice, tasks that do not fit one executor's session, or tasks in more than one
   repository are `major`, because the run takes the light path on that basis and its one
   executor works in one checkout. A section filled with a decision nobody had to make is a
   finding too.

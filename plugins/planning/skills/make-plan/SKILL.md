@@ -57,8 +57,8 @@ stop. The owner asks for the edit if that is what they want.
 
 Everything else is one plan. Never propose a series, a first phase or a follow-up plan as a
 way to keep this one small. What the owner leaves out goes to Out of Scope with where it goes;
-a hole found while designing goes into the plan with its price (Step 3). A plan runs full or
-light; Step 4 chooses, and light is the way a small piece of work stays cheap, never a cut.
+a hole found while designing goes into the plan with its price (Step 3). A plan runs light unless
+it has a reason to run full; Step 4 chooses, and light changes how the work runs, never what it is.
 
 Between the request and the menu, the questions are the forks and the go for discovery,
 nothing else. What the form or the tree already settles is not asked: the file is named and
@@ -201,10 +201,11 @@ the inventory runs over the plans directory, which it excludes, as the form's In
 says. An inventory term that matched what the task keeps was the most frequent major
 finding of the plan rounds.
 
-Choose the mode before the menu, by the conditions of the Mode item of Execution in
-[`references/form.md`](references/form.md). When every one holds, write the Mode line with its
-reason; when one is in doubt, the plan is full and carries no Mode line. The owner sees the
-mode in the plan and changes it by editing the line. A light plan is the same form, shorter
+Choose the mode before the menu, by the Mode item of Execution in
+[`references/form.md`](references/form.md). The plan is light and carries the Mode line with its
+reason, unless one of the conditions there makes it full. A full plan carries no Mode line, and
+the reply that opens the menu names the condition. The owner changes the mode by editing the
+line. A light plan is the same form, shorter
 where nothing real fills a section, never padded with a decision nobody had to make.
 
 ## Step 5: the menu
@@ -394,8 +395,9 @@ keeps its language, and a closed task keeps its ticks. Not the usual removal of 
 6. Every `After:` still names a task that exists; every file of the Shared files table is still
    edited by the tasks it names, and no new shared file has appeared, found by the search of
    Step 2; every `Needs:` still names something one at a time on the machine.
-7. A light plan's Mode still holds: a reader or writer of a changed shape that the log brought
-   in, or a choice the tree reopened, makes the plan full, and the Mode line goes.
+7. The mode is chosen again by the Mode item of the form, as Step 4 says. A reader or writer of
+   a changed shape that the log brought in is named in Contracts and Data first; the plan turns
+   full over it only when the new readers cannot be named one by one.
 
 Everything is edited in place. Then the menu of Step 5, and its recommendation is the one it
 gives after edits. When that is a `plan-recheck`, its `scope.md` lists every section the
@@ -429,5 +431,5 @@ a round names a finding. The round is numbered one past the highest the task hol
 | An `After:` by number | By title, with the reason |
 | Ran the acceptance commands and read only the exit code | `scripts/acceptance.py`; every file `outside Where:` is read |
 | Ran a second full `plan` round after edits | `plan-recheck`, its scope the edited sections and the findings they answer; two at most, then the owner |
-| Marked a plan light because its diff will be small | The Mode conditions of `form.md`: one executor, no open choice, every reader and writer of a changed shape named; in doubt, full |
+| Left a plan full because it has many tasks or touches a contract | The Mode conditions of `form.md`: several repositories, three tasks at the same time, readers that cannot be named, more than one session; in doubt, light |
 | Padded a light plan with decisions to fill the sections | One line saying the section holds nothing real |

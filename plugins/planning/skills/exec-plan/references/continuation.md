@@ -70,8 +70,8 @@ take its task out of the ready set. The executor runs again over every task with
 `[ ]`, a marked one included, and removes the mark when it closes the item. Then the check.
 Then the review, from the rounds the task holds. A last round that failed or was degraded,
 the stop of 1 or 2 in Step 5, is not counted. The fixer never gets its findings. That round
-runs again on the lens set as a new round, `NN` one past the highest, and is read as the
+runs again on the light profile as a new round, `NN` one past the highest, and is read as the
 round it replaces. Then, with one round: the fixer on its findings, then `NN-after-fix` on
-the lens set as [`light-run.md`](light-run.md) says. With two rounds: the fixer on the second
+the light profile as [`light-run.md`](light-run.md) says. With two rounds: the fixer on the second
 round's findings and no round after it, and what the fixer leaves goes into `open:` of the run
 report. Never a round on the profiles of a full run and never a third counted one.

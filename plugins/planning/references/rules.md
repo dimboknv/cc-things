@@ -103,10 +103,11 @@ run. Default: the form alone.
 The revmux profiles and lenses of a plan round, a plan recheck, the first and the later
 branch rounds and a light run, the conventions a review holds a branch to, and the findings a
 review drops as noise. Default: the profiles `plan` and `plan-recheck` for a plan,
-`comprehensive` for the first branch round and `final` for the rounds after it, `claude-only`
-with the lenses `bugs,impl,tests` for a light run. Without the `revmux` binary, the default is
+`comprehensive` for the first branch round and `final` for the rounds after it, `light` for a
+light run, and `claude-only` with the lenses `bugs,impl,tests,adversarial` for a light run that
+has no `codex` or no `light` profile. Without the `revmux` binary, the default is
 the `plan-review` agent.
 
-The `plan` lens and the `plan` and `plan-recheck` profiles ship with this plugin under
+The `plan` lens and the `plan`, `plan-recheck` and `light` profiles ship with this plugin under
 `revmux/`. revmux finds them once that directory is linked into its user layer (see the
 README). A project's own `.revmux/` file of the same name replaces the plugin's.

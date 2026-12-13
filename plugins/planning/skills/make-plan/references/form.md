@@ -18,7 +18,8 @@ it, and the judgements only the owner makes.
 that: a task's `After:` and `Needs:` lines, the Shared files table in Execution, and a task size
 that ends on the tests of what the task touched, the whole tree's tests running once after the
 last wave. A plan whose Execution names the light mode runs instead with one executor, a narrower
-check and one review agent; the Mode item of Execution says when a plan may.
+check and a shorter review. Light is the default; the Mode item of Execution says when a plan is
+full.
 
 The form is shaped by where the expensive findings came from. A task that failed after
 execution rested on a premise nobody had checked against the tree, or on a semantic question
@@ -176,20 +177,20 @@ joins the plan with its price. Out of Scope holds what the owner chose to leave.
   conventions of a language for its code, a migration skill for a migration, the skill of a
   document's genre for that document. Most of the owner's remarks on a review are conventions,
   and the skills own them; the executor loads the skill of its task's surface before it edits.
-- **Mode**, present only for a light run, as the line `- **Mode.** light — <reason>`. The
-  reason says why the whole work fits one executor, not how small the diff is. A plan may be
-  light when all of these hold:
-  - it is one finished result in one domain;
-  - no choice is open: every behaviour the work sets is a decision of the plan or settled by
-    the tree;
-  - one executor can close the tasks one after another in one checkout, so every task is in
-    one repository;
-  - a contract or a stored shape it changes has every reader and writer named in Contracts
-    and Data, and the tasks name the gates that prove the result on those paths.
+- **Mode**, present only for a light run, as the line `- **Mode.** light — <reason>`. Light is
+  the default, and the reason says why one executor closes the tasks one after another, not how
+  small the diff is. A plan is full, and carries no Mode line, when one of these holds:
+  - its tasks are in more than one repository;
+  - three or more of its tasks can run at the same time, by their `After:` and `Needs:`: the
+    lanes then save more than the integrator costs;
+  - a contract or a stored shape it changes has readers or writers that Contracts and Data
+    cannot name one by one;
+  - the tasks together do not fit one session of one executor.
 
-  Files, lines and tasks are not counted: a one-line change to a permission check can need the
-  full run, and a rename across a hundred files can be light. When one condition is in doubt,
-  the plan is full. A light plan has the same sections as a full one. A section with nothing
+  Files and lines are not counted: a rename across a hundred files can be light. In doubt, the
+  plan is light: an executor that finds a reader the plan does not name, or work it cannot
+  close, stops the run and says so. The tasks of a light plan name the gates that prove the
+  result. A light plan has the same sections as a full one. A section with nothing
   real in it says so in one line: a decision or an owner's line is never invented to fill it.
   `/planning:exec-plan` says what the light run skips and what it keeps.
 

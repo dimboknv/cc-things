@@ -773,11 +773,14 @@ pull requests of `<branch>` onto each repository's trunk are the owner's step, a
 steps of `owner:`, and the run ends there.
 
 With the section, the run opens the pull request of each repository in the order of `repos`,
-the way the section says, from that repository's run worktree. It skips a repository, and says
+the way the section says, from that repository's run worktree. It passes the command the
+absolute path of `<journal>` as it is, so the command can read the run's checks and rounds
+from there. It skips a repository, and says
 why on the last line, in two cases:
 
-- its review left a `critical` or a `major` open, in the report's `open:`. The pull request
-  waits for the owner, who reads the finding first;
+- its review left a `critical` or a `major` unresolved: a finding of the third round that no
+  fixer ran on. A finding the fixer dropped as noise, with its reason, does not count. The pull
+  request waits for the owner, who reads the finding first;
 - the owner's steps of `owner:` for it are not done: a consumer's branch built against the
   unpushed run branch of its producer.
 

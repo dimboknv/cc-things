@@ -57,7 +57,7 @@ How a run opens the pull request of each repository once the owner's revdiff is 
 command or skill the run loads, with its arguments, and what it does on the way, such as
 bringing the branch onto the trunk, the gates, the push and the form of the description. The
 run never merges, whatever the section says. Default: none; the run opens no pull request, and
-the report's `next:` names the pull requests as the owner's step.
+the last line of its Step 7 names the pull requests as the owner's step.
 
 ### `## Gates`
 

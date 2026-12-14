@@ -19,7 +19,8 @@ This skill takes a plan in the form of
 [`make-plan/references/form.md`](../make-plan/references/form.md) to a closed plan. On the way
 it makes a branch in every repository the plan names, runs the tasks in waves of parallel lanes
 and keeps one journal. Then come the review rounds, the regroup of the history, the move to the
-closed-plans directory and the owner's revdiff. The argument is the path of the plan. A path
+closed-plans directory, the owner's revdiff and, when the project's rules say how, the pull
+request. The argument is the path of the plan. A path
 that does not exist is the first stop. A plan that already sits in the closed-plans directory
 is such a path.
 
@@ -61,6 +62,7 @@ its own file. This skill reads:
   name the slug comes from;
 - `Trunk`: the branch a run is cut from and its pull request lands on. This file calls it the
   trunk;
+- `Pull request`: how the run opens each repository's pull request at its end, in Step 7;
 - `Gates`: the gate of each surface, the generators and their drift check, and the whole-tree
   checks;
 - `Environment`: what a fresh worktree needs per surface, the caches, the stands a task's
@@ -738,7 +740,7 @@ owner:     <in a plan of several repositories, the steps the owner takes before 
             repository another builds against and tag it, then pin that tag in the repository
             that builds against it, as its `Environment` section says; the run did none of
             them | none>
-next:      revdiff | the pull requests of <branch>, one per repository, revdiff is not installed
+next:      revdiff, then Step 7 | Step 7, revdiff is not installed
 ```
 
 A consumer's branch built against the unpushed run branch of its producer is not ready for a
@@ -761,9 +763,28 @@ record unless the annotation says so. No annotations: say so and name the histor
 was read. Reopen revdiff on the fixes only when the owner asks. A gate run here builds the
 run's caches again: remove them once more after the last fix. End on one line. That line
 gives the count of annotations and how many were fixed, answered and disagreed with. It also
-says that the pull requests of `<branch>` onto each repository's trunk are next, after the
-owner's steps of `owner:`. Without `revdiff`, the run
-report is the end and the pull requests are the owner's next step.
+says that the pull requests of `<branch>` onto each repository's trunk are next. Without
+`revdiff`, the run report goes straight to Step 7.
+
+## Step 7: the pull request
+
+With no `Pull request` section in the rules, the run opens nothing: the last line says that the
+pull requests of `<branch>` onto each repository's trunk are the owner's step, after the owner's
+steps of `owner:`, and the run ends there.
+
+With the section, the run opens the pull request of each repository in the order of `repos`,
+the way the section says, from that repository's run worktree. It skips a repository, and says
+why on the last line, in two cases:
+
+- its review left a `critical` or a `major` open, in the report's `open:`. The pull request
+  waits for the owner, who reads the finding first;
+- the owner's steps of `owner:` for it are not done: a consumer's branch built against the
+  unpushed run branch of its producer.
+
+The run never merges: a merge flag the section's command takes is never passed. A stop of the
+command is the run's last line: the step it stopped on, its output, and the state of the branch.
+The run takes no way around it. The last line gives each repository's pull request URL, or why
+it has none.
 
 ## Common mistakes
 

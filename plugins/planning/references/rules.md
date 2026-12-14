@@ -51,6 +51,14 @@ Default for the name: `<type>/<slug>`, the commit type of the plan's Goal and th
 Default for the trunk: the branch `origin/HEAD`
 points at (`git symbolic-ref --short refs/remotes/origin/HEAD`), else `main`, else `master`.
 
+### `## Pull request`
+
+How a run opens the pull request of each repository once the owner's revdiff is over: the
+command or skill the run loads, with its arguments, and what it does on the way, such as
+bringing the branch onto the trunk, the gates, the push and the form of the description. The
+run never merges, whatever the section says. Default: none; the run opens no pull request, and
+the report's `next:` names the pull requests as the owner's step.
+
 ### `## Gates`
 
 The command a change to each surface must pass, and the generators and their drift check. The

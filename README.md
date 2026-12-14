@@ -46,7 +46,7 @@ and a missing one costs only the step that needs it.
 | Program | Used for | Install | Without it |
 |---|---|---|---|
 | `revmux` | review rounds of a plan and of a run | `brew install umputun/apps/revmux` | `/planning:exec-plan` stops before it starts; `/planning:make-plan` reviews the plan with the `plan-review` agent |
-| `revdiff` | the owner's review of the branch at the end of a run | `brew install umputun/apps/revdiff` | the run report is the end, the pull requests are the next step |
+| `revdiff` | the owner's review of the branch at the end of a run | `brew install umputun/apps/revdiff` | the run report goes straight to the pull request step |
 | `claude` | the review agents of revmux and the Claude peer | [Claude Code](https://code.claude.com/docs) | `/planning:exec-plan` stops before it starts |
 | `codex` | the second model of the review rounds and the Codex peer | `brew install --cask codex` | `/planning:exec-plan` runs its review rounds on the profile `claude-only`, a light plan's too; `/planning:make-plan` offers the `plan-review` agent instead of the `plan` round; `peer codex` is refused |
 | `agtermctl`, with the agterm app | the fork page, the picker, the peer pane and the status page | `brew install --cask umputun/apps/agterm` | a fork goes to the chat as a message, a question to Claude Code's own picker; no peer; the status page is only a file in the run's journal |
@@ -81,10 +81,10 @@ ln -sf "$P/prompts/profiles/plan.md" "$P/prompts/profiles/plan-recheck.md" "$P/p
 
 ### Project rules
 
-A project tells the skills where its plans live, its gates, the records that bind a design and
-its review profiles in `.claude/planning/rules.md`, at the top of the checkout or in any directory
-above it; `${XDG_CONFIG_HOME:-~/.config}/cc-things/planning/rules.md` serves every project
-without one. The sections and their defaults: `plugins/planning/references/rules.md`.
+A project tells the skills where its plans live, its gates, the records that bind a design, its
+review profiles and how a run opens its pull request in `.claude/planning/rules.md`, at the top
+of the checkout or in any directory above it;
+`${XDG_CONFIG_HOME:-~/.config}/cc-things/planning/rules.md` serves every project without one. The sections and their defaults: `plugins/planning/references/rules.md`.
 
 ### A plan across several repositories
 

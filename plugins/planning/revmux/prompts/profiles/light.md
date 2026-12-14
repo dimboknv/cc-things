@@ -3,7 +3,7 @@ description: two agents for a light plan run, claude on bugs, impl and tests and
 model: claude/opus:high
 agents:
   - {name: bugs+impl+tests, lenses: [bugs, impl, tests], color: cyan}
-  - {name: adversarial,     lenses: [adversarial], model: codex/gpt-6.1-sol:high, color: yellow}
+  - {name: adversarial,     lenses: [adversarial], model: codex:medium, color: yellow}
 ---
 You are one reviewer on a panel. Other reviewers are working the same change in parallel with
 different lenses. You never see their findings and must not guess at them — report what your own

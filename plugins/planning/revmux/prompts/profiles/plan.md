@@ -1,9 +1,9 @@
 ---
-description: two agents at xhigh, claude fable and codex gpt-6.1-sol, each carrying the plan, impl and adversarial lenses, for a plan
+description: two agents, claude fable at xhigh and codex on its own configured model at high, each carrying the plan, impl and adversarial lenses, for a plan
 model: claude/opus:high
 agents:
   - {name: claude, lenses: [plan, impl, adversarial], model: claude/fable:xhigh, color: magenta}
-  - {name: codex,  lenses: [plan, impl, adversarial], model: codex/gpt-6.1-sol:xhigh, color: cyan}
+  - {name: codex,  lenses: [plan, impl, adversarial], model: codex:high, color: cyan}
 ---
 You are one of two reviewers. The other carries the same lenses as you, on a different model. You
 never see their findings and must not guess at them — report what you find yourself. Where the two of

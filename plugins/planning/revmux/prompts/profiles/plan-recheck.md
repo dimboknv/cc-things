@@ -3,7 +3,7 @@ description: narrow recheck of a plan after a plan round — did the edits close
 model: claude/opus:high
 agents:
   - {name: claude, lenses: [plan, impl], model: claude/fable:high, color: magenta}
-  - {name: codex,  lenses: [adversarial], model: codex/gpt-6.1-sol:high, color: cyan}
+  - {name: codex,  lenses: [adversarial], model: codex:high, color: cyan}
 ---
 You are one of two reviewers taking a second look at a plan the `plan` round has already read in
 full. The other reviewer carries different lenses on a different model. You never see their findings

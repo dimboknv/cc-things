@@ -910,7 +910,7 @@ CSS = """
   --green: var(--agterm-color-2, #9ab86c); --yellow: var(--agterm-color-3, #e0c070);
   --blue: var(--agterm-color-4, #81a2be); }
 body { background: var(--bg); color: var(--fg); margin: 0; padding: 20px 24px 40px;
-  font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; }
+  font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: break-word; }
 h1 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
 h2 { font-size: 11px; margin: 26px 0 8px; font-weight: 600; color: var(--dim);
   text-transform: uppercase; letter-spacing: .08em; }
@@ -925,6 +925,10 @@ td { padding: 4px 12px 4px 0; vertical-align: top;
   border-top: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); }
 td.n, td.at, td.state, td.dim { white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.long { white-space: normal; width: 100%; min-width: 16ch; overflow-wrap: anywhere; }
+td.cut { max-width: 0; width: 100%; min-width: 16ch; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+tr:hover td.cut { white-space: normal; overflow-wrap: anywhere; }
 .closed { color: var(--green); } .stopped { color: var(--red); }
 .lane-running { color: var(--yellow); } .lane-back { color: var(--blue); } .waiting { color: var(--dim); }
 .stop { border-left: 3px solid var(--red); padding: 4px 0 4px 10px; margin: 6px 0; overflow-wrap: anywhere; }
@@ -935,9 +939,10 @@ tr.part td { border-top: 0; padding-top: 0; }
 tr.part td:nth-child(2) { padding-left: 18px; }
 /* a title or an item stays on one line, cut with an ellipsis, and the row under the pointer
    shows it whole, its wrapped part hanging under the first line */
-table.waves tr.part td:nth-child(2) { max-width: 0; width: 100%; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; }
-table.waves tr.part:hover td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+table.waves tr.wave td:nth-child(2), table.waves tr.part td:nth-child(2) { max-width: 0;
+  width: 100%; min-width: 16ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.waves tr.wave:hover td:nth-child(2), table.waves tr.part:hover td:nth-child(2) {
+  white-space: normal; overflow-wrap: anywhere; }
 table.waves tr.part:not(.now):not(.item) td {
   border-top: 1px solid color-mix(in srgb, var(--fg) 5%, transparent); }
 table.waves tr.part:not(.now):not(.item) td:nth-child(2) { padding-left: calc(18px + 4ch);
@@ -945,6 +950,10 @@ table.waves tr.part:not(.now):not(.item) td:nth-child(2) { padding-left: calc(18
 table.waves tr.item td:nth-child(2) { padding-left: calc(36px + 4ch); text-indent: -4ch; }
 tr.now td:nth-child(2) { padding-left: 36px; color: var(--dim); }
 .halt { margin-top: 12px; color: var(--red); overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  body { padding: 16px 12px 32px; }
+  td, th { padding-right: 8px; }
+}
 """
 
 
@@ -1062,6 +1071,14 @@ def render(run: dict, now: datetime) -> str:
         text = f"task {n}{where}: {r['title']}" if r else f"task {n}"
         return f"<td title='{esc(text)}'>{esc(text)}</td>"
 
+    def noted(name: str, note: str | None) -> str:
+        if not note:
+            return f"<td>{name}</td>"
+        return (
+            f"<td title='{esc(f'{name}: {note}')}'>{name}"
+            f"<span class='dim'> · {esc(note)}</span></td>"
+        )
+
     def state_cell(r: dict) -> str:
         return f"<td class='state {r['state'].replace(' ', '-')}'>{r['state']}</td>"
 
@@ -1071,8 +1088,8 @@ def render(run: dict, now: datetime) -> str:
             "<th>run worktree</th></tr>"
         )
         out += [
-            f"<tr><td>{esc(r['name'])}</td><td>{esc(r['branch'])}</td>"
-            f"<td class='dim'>{esc(r['base'])}</td><td class='dim'>{esc(r['worktree'])}</td></tr>"
+            f"<tr><td>{esc(r['name'])}</td><td class='n'>{esc(r['branch'])}</td>"
+            f"<td class='dim'>{esc(r['base'])}</td><td class='dim long'>{esc(r['worktree'])}</td></tr>"
             for r in run["repos"]
         ]
         out.append("</table>")
@@ -1108,12 +1125,12 @@ def render(run: dict, now: datetime) -> str:
             else took(0, wave["started"])
         )
         out.append(
-            f"<tr class='wave'><td class='n dim'>{n}</td><td>wave {n}</td><td></td>"
+            f"<tr class='wave'><td class='n dim'>{n}</td>{noted(f'wave {n}', wave['note'])}<td></td>"
             f"<td class='at'>{wave['started']:%H:%M}</td><td class='num'>{time}</td>"
             f"<td></td><td></td>"
             f"<td class='num'>{sum(a['turns'] for a in wave['agents']) or ''}</td>"
             f"<td class='num'>{count(wave['in'])}</td><td class='num'>{count(wave['out'])}</td>"
-            f"<td class='dim'>{esc(wave['note'] or ('' if wave['ended'] else 'running'))}</td></tr>"
+            f"<td class='dim'>{'' if wave['ended'] else 'running'}</td></tr>"
         )
         for t, sec in wave["lanes"].items():
             lanes = [
@@ -1163,10 +1180,10 @@ def render(run: dict, now: datetime) -> str:
                 out.append(doing(solo, 11))
         if wave["peer"] or wave["peer_fixers"]:
             out.append(
-                "<tr class='part'><td></td><td>peer</td>"
+                f"<tr class='part'><td></td>{noted('peer', wave['peer'])}"
                 + "<td></td>" * 3
                 + agent_cells(wave["peer_fixers"])
-                + f"<td class='dim'>{esc(wave['peer'] or '')}</td></tr>"
+                + "<td></td></tr>"
             )
     for n in sorted({r["planned"] for r in rows if r["planned"]}):
         out.append(
@@ -1238,8 +1255,9 @@ def render(run: dict, now: datetime) -> str:
                     continue
                 out.append(
                     f"<tr class='part'><td></td><td></td><td class='num'>{time}</td>"
-                    f"<td>{esc(step['label'])}</td>"
-                    f"<td class='state {'stopped' if result == 'failed' else 'dim'}'>{result}</td><td></td></tr>"
+                    f"<td class='cut' title='{esc(step['label'])}'>"
+                    f"<span class='{'stopped' if result == 'failed' else 'dim'}'>{result}</span> "
+                    f"{esc(step['label'])}</td><td></td><td></td><td></td></tr>"
                 )
         out.append("</table>")
 
@@ -1249,7 +1267,7 @@ def render(run: dict, now: datetime) -> str:
         out.append(
             "<h2>Review rounds</h2><table><tr><th>repo</th><th>round</th><th>profile</th>"
             "<th class='num'>critical</th><th class='num'>major</th><th class='num'>minor</th>"
-            "<th>outcome</th><th class='num'>review</th><th class='num'>fixer</th><th>sorted</th>"
+            "<th>outcome</th><th class='num'>review</th><th class='num'>fixer</th>"
             "<th class='num'>turns</th><th class='num'>in</th><th class='num'>out</th></tr>"
         )
         for name in names:
@@ -1276,21 +1294,25 @@ def render(run: dict, now: datetime) -> str:
                 + "".join(f"<td class='num'>{c}</td>" for c in counts)
                 + f"<td>{esc(rnd['outcome'] or ('' if rnd['found'] else 'running'))}</td>"
                 f"<td class='num'>{review}</td><td class='num'>{fixer}</td>"
-                f"<td class='dim'>{esc(', '.join(f'{k} {v}' for k, v in done.items()) if done else '')}</td>"
                 f"{tokens(rnd['fixers'])}</tr>"
             )
+            if done:
+                out.append(
+                    "<tr class='part'><td></td><td colspan='11' class='dim'>"
+                    f"sorted: {esc(', '.join(f'{k} {v}' for k, v in done.items()))}</td></tr>"
+                )
         if waiting:
             since = run["checks"][-1]["ended"] if run["checks"] else run["last"][0]
             out.append(
                 f"<tr><td></td><td class='n dim'>next</td><td></td><td></td><td></td><td></td><td>running</td>"
-                f"<td class='num'>{took(0, since)}</td><td></td><td></td><td></td><td></td><td></td></tr>"
+                f"<td class='num'>{took(0, since)}</td><td></td><td></td><td></td><td></td></tr>"
             )
         out.append("</table>")
 
     if run["finalize"]:
         out.append("<h2>Finalize</h2><table>")
         out += [
-            f"<tr><td class='at'>{at:%H:%M}</td><td>{esc(repo)}</td><td>{esc(text)}</td></tr>"
+            f"<tr><td class='at'>{at:%H:%M}</td><td class='n'>{esc(repo)}</td><td class='long'>{esc(text)}</td></tr>"
             for at, repo, text in run["finalize"]
         ]
         closers = run["closers"]

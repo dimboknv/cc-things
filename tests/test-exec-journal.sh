@@ -196,7 +196,7 @@ page=$journal/status.html
 check "the page shows task 1 at 2/3 from lanes/task-1.md, the plan says 0/3" grep -q ">2/3<" "$page"
 check "the page shows task 2 at 1/2 from lanes/task-2.md, the plan says 0/2" grep -q ">1/2<" "$page"
 check "the page names each task's repository" grep -q "task 1 (lib): change the library" "$page"
-check "the page lists the repositories with their branch" grep -q "<td>app</td><td>feat/$slug</td>" "$page"
+check "the page lists the repositories with their branch" grep -q "<td>app</td><td class='n'>feat/$slug</td>" "$page"
 check "the page counts the lane found through the lead's project directory" grep -q "test-lane" "$page"
 
 # A transcript whose first line carries no time is left out, and the page is still drawn.
@@ -276,7 +276,7 @@ check "the round's fixer is matched by repository and run" grep -q ">333k<" "$pa
 progress "review round lib/01-initial: claude-only, 0 critical, 1 major, 0 minor, fixer"
 progress "review lib/01-initial, profile claude-only: fixed 1, open 0, dropped 0"
 check "a fixer's line under a profile with a dash in its name is read" \
-  grep -q "<td>lib</td><td class='n'>01-initial</td>.*<td class='dim'>fixed 1, open 0, dropped 0</td>" "$page"
+  bash -c 'grep -A1 "<td>lib</td><td class='"'"'n'"'"'>01-initial</td>" "$1" | grep -q "sorted: fixed 1, open 0, dropped 0</td>"' _ "$page"
 
 # --- status.py: a run with a peer -------------------------------------------------------------
 mkdir -p "$journal/review"
@@ -295,12 +295,12 @@ check "the peer fixer's tokens show on its wave" grep -q ">444k<" "$page"
 check "the integrator of the peer's review lanes counts in the last wave" \
   grep -q "<td class='num'>556k</td>" "$page"
 progress "review wave 1: merged"
-check "a merged review lane shows on its wave" grep -q "dropped 1; merged</td>" "$page"
+check "a merged review lane shows on its wave" grep -q "dropped 1; merged<" "$page"
 progress "review wave 1: merged, app, 0123abc"
 check "a merged review lane with its repository and tip shows on its wave" \
-  grep -q "dropped 1; merged in app</td>" "$page"
+  grep -q "dropped 1; merged in app<" "$page"
 progress "finalize: lib: regrouped into 2 commits"
-check "a finalize line shows its repository" grep -q "<td>lib</td><td>regrouped into 2 commits</td>" "$page"
+check "a finalize line shows its repository" grep -q "<td class='n'>lib</td><td class='long'>regrouped into 2 commits</td>" "$page"
 
 # --- status.py: the plan outside git, closed with a plain mv ----------------------------------
 mkdir -p "$plans/completed"
